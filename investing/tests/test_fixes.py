@@ -105,10 +105,37 @@ def test_classify_stricter_floor():
     print("ok  classify 3:1 floor for zero-edge ideas")
 
 
+def test_ratio_precheck_unknown_business_is_not_clean():
+    # 2026-12-09: a rate-limited metadata fetch left business_ok=None, yet clean
+    # ratios returned ok=True — EVR (investment bank), TRV (insurer) and BF-B
+    # (distiller) reached leads.md as "ratio pre-check clean". Unknown != pass.
+    import pandas as pd
+    from unittest import mock
+
+    class FakeTicker:
+        fast_info = {"marketCap": 1e10}
+        balance_sheet = pd.DataFrame(
+            {"2026": [1e9, 1e9]},
+            index=["Total Debt", "Cash And Cash Equivalents"])
+
+    with mock.patch.object(shariah.yf, "Ticker", return_value=FakeTicker()), \
+         mock.patch.object(shariah, "business_precheck",
+                           return_value={"ok": None, "flags": []}):
+        out = shariah.ratio_precheck("XYZ")
+    assert out["ok"] is None, out
+    with mock.patch.object(shariah.yf, "Ticker", return_value=FakeTicker()), \
+         mock.patch.object(shariah, "business_precheck",
+                           return_value={"ok": True, "flags": []}):
+        out = shariah.ratio_precheck("XYZ")
+    assert out["ok"] is True, out
+    print("ok  unknown business screen never reported as clean")
+
+
 if __name__ == "__main__":
     test_reward_risk_atr_floor()
     test_target_cap_on_crashed_stock()
     test_rank_winsorization()
     test_business_precheck_knockouts()
     test_classify_stricter_floor()
+    test_ratio_precheck_unknown_business_is_not_clean()
     print("\nall fixes verified offline")

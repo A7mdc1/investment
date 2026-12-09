@@ -110,7 +110,21 @@ def ratio_precheck(ticker: str) -> dict:
             flags.append(f"debt/mcap {debt_r:.0%} > {DEBT_MAX:.0%}")
         if liq_r is not None and liq_r > LIQUID_MAX:
             flags.append(f"liquid/mcap {liq_r:.0%} > {LIQUID_MAX:.0%}")
-        out = {"ok": not flags, "flags": flags, "business_ok": biz.get("ok")}
+        # A clean ratio result is only a pass when the business screen also ran.
+        # If sector/industry metadata was unavailable (e.g. Yahoo rate-limit),
+        # the knockout never executed — unknown is NOT a pass, so ok stays None.
+        # (Before this, a rate-limited metadata fetch let an investment bank,
+        # an insurer and a distiller reach leads.md as "ratio pre-check clean".)
+        if flags:
+            ok = False
+        elif biz.get("ok") is None:
+            ok = None
+        else:
+            ok = True
+        out = {"ok": ok, "flags": flags, "business_ok": biz.get("ok")}
+        if ok is None:
+            out["note"] = ("business-activity screen did not run (no sector/industry "
+                           "metadata) — unknown, verify in Zoya/Musaffa")
         if debt_r is not None: out["debt_ratio"] = round(debt_r, 3)
         else: out["debt_ratio_note"] = "no debt rows — unknown, verify in Zoya/Musaffa"
         if liq_r is not None: out["liquid_ratio"] = round(liq_r, 3)

@@ -200,6 +200,7 @@ def build_record(ticker, source, tech, pc, cat_iso, cat_days, score, cfg, horizo
         "ticker": ticker, "source": source, "verdict": verdict, "why": why,
         "score": score,
         "shariah_status": "UNVERIFIED", "shariah_note": sh_note,
+        "precheck_ok": pc.get("ok"),
         "edge": "NOT SUPPLIED — mechanical pass; add your variant view",
         "entry": round(px, 2) if px is not None else None,
         "target_price": round(target, 2) if target is not None else None,
@@ -252,6 +253,10 @@ def render_rows(records: list[dict], setups: dict | None = None) -> list[str]:
         card = "HAS setup card" if r["ticker"].upper() in setups else "no setup card yet"
         note = (f"auto ({r['source']}); {r['verdict']}; reward-risk {rr}; score {r.get('score')}; "
                 f"{card}; EDGE: add your variant view; VERIFY Shariah in Zoya/Musaffa")
+        if r.get("precheck_ok") is None:
+            # Business-activity knockout never ran (metadata fetch failed) — the
+            # row may be a bank/insurer/distiller. Say so instead of implying a pass.
+            note += "; BUSINESS SCREEN DID NOT RUN (no sector data) — knockout unchecked"
         entry = r.get("entry")
         target = r.get("target_price")
         stop = r.get("stop")
