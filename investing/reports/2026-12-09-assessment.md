@@ -184,7 +184,7 @@ reaction to Q3 suggests it doubts exactly that assumption.
 BUY-CANDIDATEs**, as expected: all 92 cards in `setups/` are `draft`, and
 none has been flipped to `planned`.
 
-## Draft & planned setups — 50 leads (post-fix run), 26 new DRAFT cards
+## Draft & planned setups — 50 leads (post-fix run), 29 new DRAFT cards
 
 All 50 leads cleared the liquidity floor and the business plus ratio
 pre-check, but Shariah is **UNVERIFIED** on every card. Each row is
