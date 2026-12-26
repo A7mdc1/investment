@@ -166,7 +166,9 @@ Discovery scanned 168 names and wrote the top 50 to `leads.md`: 39 LEAD and
 There are 25 new cards. Every level is a formula output to review and edit, not a
 buy. Trigger, stop, target and invalidation logic are in each `setups/<ticker>.md`.
 The card target is T1, which is 1.5R by construction. That is below your 2:1
-swing floor, so approving a card unedited would still not make it a BUY-CANDIDATE.
+swing floor, but `recommend.py` will not catch it: it computes reward:risk from its
+own technical target (toward the 52-week high), not from the card's levels. Check
+the card's own reward:risk yourself before approving.
 
 | Ticker | Tier | Type | Entry | Stop | Target (T1) | Catalyst | Gap plan |
 |---|---|---|---|---|---|---|---|
