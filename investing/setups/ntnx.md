@@ -16,7 +16,7 @@ invalidation: "no positive drift 5 sessions pre-print / gives back >1 ATR ($1.67
 shariah:
   status: unverified     # ALWAYS unverified from the scaffold — only a human Zoya/Musaffa screen sets compliant
   source: null
-  screened: null         # pre-check: business OK, ratios OK — verify in Zoya/Musaffa
+  screened: null         # pre-check: ratios OK, business screen NOT confirmed (sector data unavailable 2026-12-30) — verify in Zoya/Musaffa
 ---
 
 ## Notes

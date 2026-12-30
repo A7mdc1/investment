@@ -16,7 +16,7 @@ invalidation: "loses EMA20 $278.98 on rising volume"
 shariah:
   status: unverified     # ALWAYS unverified from the scaffold — only a human Zoya/Musaffa screen sets compliant
   source: null
-  screened: null         # pre-check: business OK, ratios OK — verify in Zoya/Musaffa
+  screened: null         # pre-check: ratios OK, business screen NOT confirmed (sector data unavailable 2026-12-30) — verify in Zoya/Musaffa
 ---
 
 ## Notes

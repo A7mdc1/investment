@@ -162,6 +162,9 @@ every card. Levels are formula outputs, not recommendations.
 - **25 new cards:** AAPL, ALNY, ASML, BKR, COHR, DDOG, DGII, DIOD, FN, FRO, FSLR, FTI,
   JBL, KLAC, NTNX, NUE, NXT, SANM, SMCIP, STLD, TSEM, TXN, UI, VIAV, XOM. The full plan
   for each is in `setups/`.
+- **Shariah comment corrected on the new cards:** `scaffold.py` writes "business OK"
+  whenever the ratio check passes, even if the business check never ran. The new cards
+  now say it was not confirmed. Older cards may carry the same unsupported wording.
 - **JBL and AAPL cards are unusable as written:** entry is below the stop, so there is
   no target.
 - **The 25 older cards for names on this list are out of date.** They carry July/August
